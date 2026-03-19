@@ -1,9 +1,9 @@
-# Stabilo 🛡️
+# Stablo 🛡️
 ### AI-Powered Parametric Income Protection for India's Q-Commerce Delivery Workers
 **Guidewire DEVTrails 2026 — University Hackathon**
 > *Persona: Zepto / Blinkit Q-Commerce Delivery Partner*
 
-> **Stabilo ensures that delivery workers never lose income due to external disruptions by automatically detecting events and instantly compensating them.**
+> **Stablo ensures that delivery workers never lose income due to external disruptions by automatically detecting events and instantly compensating them.**
 
 ---
 
@@ -29,7 +29,7 @@ India's Q-commerce delivery partners — riders who fulfil ultra-fast grocery de
 
 A single disruption event such as heavy rainfall, extreme heat, poor air quality, or local shutdowns can instantly halt deliveries, leading to complete income loss for that period. Unlike salaried employees, these workers have no financial fallback or protection mechanism.
 
-**Stabilo** is designed to solve this problem through an AI-driven parametric protection system. Instead of requiring users to file claims, the system automatically detects verified disruption events, evaluates risk and fraud signals, and instantly compensates affected workers.
+**Stablo** is designed to solve this problem through an AI-driven parametric protection system. Instead of requiring users to file claims, the system automatically detects verified disruption events, evaluates risk and fraud signals, and instantly compensates affected workers.
 
 ---
 
@@ -56,7 +56,7 @@ On a typical Thursday, Chennai experiences heavy rainfall (>50mm). Delivery oper
 - Expected earnings: ₹540  
 - Actual earnings: ₹0  
 
-**Stabilo Response:**
+**Stablo Response:**
 - Detects rainfall using weather APIs  
 - Confirms inactivity via system signals  
 - Runs fraud detection checks  
@@ -69,7 +69,7 @@ On a typical Thursday, Chennai experiences heavy rainfall (>50mm). Delivery oper
 
 ### 3.1 Onboarding Flow (Under 90 seconds)
 
-1. User opens Stabilo via WhatsApp or PWA  
+1. User opens Stablo via WhatsApp or PWA  
 2. Logs in using OTP  
 3. Selects delivery platform and zone  
 4. Enters approximate weekly income range  
@@ -222,7 +222,7 @@ Integrations:
 
 ## 9. Funding Model
 
-Stabilo operates on a pooled premium system:
+Stablo operates on a pooled premium system:
 
 - All users contribute weekly premiums into a shared pool  
 - Only affected users receive payouts  
@@ -236,7 +236,7 @@ This ensures financial balance and long-term viability.
 
 ## 10. User Trust & Adoption
 
-Stabilo is designed for maximum accessibility and trust:
+Stablo is designed for maximum accessibility and trust:
 
 - No paperwork or claim filing  
 - Instant payouts within minutes  
@@ -273,8 +273,8 @@ Stabilo is designed for maximum accessibility and trust:
 
 ## Conclusion
 
-**Stabilo** is not just an insurance system — it is a financial safety layer for gig workers. By combining AI, automation, and parametric triggers, it ensures that delivery partners are never left without income during unforeseen disruptions.
+**Stablo** is not just an insurance system — it is a financial safety layer for gig workers. By combining AI, automation, and parametric triggers, it ensures that delivery partners are never left without income during unforeseen disruptions.
 
 ---
 
-*Stabilo — Built for the millions who keep cities running, rain or shine.*
+*Stablo — Built for the millions who keep cities running, rain or shine.*
