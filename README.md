@@ -1,6 +1,6 @@
-# Stablo 🛡️
-### AI-Powered Parametric Income Protection for India's Q-Commerce Delivery Workers
-**Guidewire DEVTrails 2026 — University Hackathon**
+# Stablo
+### AI-Powered Parametric Income Protection for India's Q-Commerce Delivery Workers  
+**Guidewire DEVTrails 2026 — University Hackathon**  
 > *Persona: Zepto / Blinkit Q-Commerce Delivery Partner*
 
 > **Stablo ensures that delivery workers never lose income due to external disruptions by automatically detecting events and instantly compensating them.**
@@ -25,11 +25,13 @@ Instant UPI Payout
 
 ## 1. Problem Statement
 
-India's Q-commerce delivery partners — riders who fulfil ultra-fast grocery deliveries for platforms like Zepto and Blinkit — face extreme income instability. Their earnings are directly tied to real-time operations, which are highly sensitive to external conditions.
+India's Q-commerce delivery partners — riders working for platforms like Zepto and Blinkit — operate in a highly volatile income environment. Their earnings depend entirely on daily availability and order flow.
 
-A single disruption event such as heavy rainfall, extreme heat, poor air quality, or local shutdowns can instantly halt deliveries, leading to complete income loss for that period. Unlike salaried employees, these workers have no financial fallback or protection mechanism.
+However, external disruptions such as heavy rainfall, extreme temperatures, poor air quality, or local shutdowns can instantly halt operations, resulting in zero income for that period.
 
-**Stablo** is designed to solve this problem through an AI-driven parametric protection system. Instead of requiring users to file claims, the system automatically detects verified disruption events, evaluates risk and fraud signals, and instantly compensates affected workers.
+Unlike salaried workers, they have no fixed income, no protection mechanism, and no fallback system. This creates financial instability for millions of gig workers.
+
+**Stablo** solves this using a parametric, AI-driven system that automatically detects disruptions and compensates workers instantly — without any manual claims.
 
 ---
 
@@ -37,243 +39,238 @@ A single disruption event such as heavy rainfall, extreme heat, poor air quality
 
 | Attribute | Detail |
 |-----------|--------|
-| Age | 27 years old |
-| City & Zone | Chennai — Ambattur dark store zone |
-| Platform | Zepto delivery partner (3 years) |
-| Living situation | 1-room rental, wife + 4-year-old daughter |
-| Daily earnings (avg) | ₹780/day \| Good day: ₹1,050 |
-| Weekly take-home | ₹4,200 |
-| Monthly income | ₹16,800 |
-| Monthly surplus | ~₹2,100 |
-| Device | Android (Redmi 9), low-data plan |
+| Age | 27 |
+| City | Chennai — Ambattur Zone |
+| Platform | Zepto |
+| Daily Earnings | ₹780 avg |
+| Weekly Income | ₹4,200 |
+| Monthly Income | ₹16,800 |
+| Device | Low-end Android |
 | Payments | UPI (GPay / PhonePe) |
-| Language | Tamil + Hindi |
 
-### Real-World Scenario: “The Rainy Thursday”
+### Real Scenario
 
-On a typical Thursday, Chennai experiences heavy rainfall (>50mm). Delivery operations in Ramesh’s zone are paused.
-
-- Expected earnings: ₹540  
-- Actual earnings: ₹0  
+- Expected Income: ₹540  
+- Actual Income: ₹0  
 
 **Stablo Response:**
-- Detects rainfall using weather APIs  
-- Confirms inactivity via system signals  
-- Runs fraud detection checks  
-- Automatically approves claim  
-- Transfers ₹350 instantly to UPI  
+- Detects rainfall  
+- Confirms inactivity  
+- Runs fraud checks  
+- Approves claim  
+- Transfers ₹350 instantly  
 
 ---
 
-## 3. Application Workflow
+## 3. ⚙️ Application Workflow
 
-### 3.1 Onboarding Flow (Under 90 seconds)
+### Onboarding
 
-1. User opens Stablo via WhatsApp or PWA  
-2. Logs in using OTP  
-3. Selects delivery platform and zone  
-4. Enters approximate weekly income range  
-5. Provides UPI ID for payouts  
-6. AI calculates personalized premium  
-7. User selects a plan  
-8. Payment completed → Policy activated  
+- OTP login  
+- Select platform & zone  
+- Enter income  
+- Add UPI  
+- AI suggests premium  
+- Activate plan  
 
 ---
 
-### 3.2 Active Policy Lifecycle
+### Lifecycle
 
-- Coverage valid for 7 days  
-- AI continuously monitors risk factors  
-- No manual claim process  
-- Automatic trigger-based payout  
-- Instant notification via WhatsApp  
-- Weekly renewal option  
+- 7-day coverage  
+- Continuous monitoring  
+- Automatic payouts  
+- WhatsApp alerts  
 
 ---
 
-### 3.3 Platform Choice — Progressive Web App (PWA)
+### Platform (PWA)
 
-- No app installation required  
-- Optimized for low-end Android devices  
+- No installation  
 - Low data usage  
-- WhatsApp-first experience  
-- Seamless UPI integration  
+- Works on low-end phones  
 
 ---
 
 ## 4. Weekly Premium Model
 
-### Coverage Tiers
-
-| Tier | Weekly Premium | Daily Payout | Max Days Covered | Max Weekly Payout |
-|------|---------------|--------------|------------------|-------------------|
-| Basic | ₹29 | ₹200 | 3 | ₹600 |
-| Standard | ₹49 | ₹350 | 5 | ₹1,750 |
-| Premium | ₹79 | ₹500 | 7 | ₹3,500 |
+| Tier | Premium | Daily Payout | Max Weekly |
+|------|--------|-------------|-----------|
+| Basic | ₹29 | ₹200 | ₹600 |
+| Standard | ₹49 | ₹350 | ₹1750 |
+| Premium | ₹79 | ₹500 | ₹3500 |
 
 ---
 
-### Dynamic Pricing Factors
+## 5. Risk-Based Pricing Model
 
-Premiums are dynamically adjusted using AI based on:
-
-- Geographic risk (zone-based)  
-- Seasonal weather patterns  
-- Historical disruption frequency  
-- User activity and reliability  
-- Claim history  
+### Core Idea
+Users with higher disruption risk pay higher premiums to maintain system balance.
 
 ---
 
-### Parametric Triggers
+### Risk Factors
 
-| Trigger Type | Condition | Payout Logic |
-|-------------|----------|--------------|
-| Rainfall | >35mm | Full payout |
-| Extreme Heat | >42°C | 50% payout |
-| Air Quality | AQI > 400 | Full payout |
-| Local Bandh | Verified shutdown | Full payout |
-| Platform Downtime | No order flow | Full payout |
+- Zone Risk  
+- Weather Patterns  
+- Work Consistency  
+- Claim History  
+- Platform Dependency  
 
 ---
 
-## 5. AI / ML Integration
+### Risk Score Formula
 
-### 5.1 Fraud Detection System
-
-The system prevents misuse through:
-
-- GPS location validation  
-- Delivery activity tracking  
-- Zone-based claim pattern analysis  
-- Enrollment timing checks  
-- Claim frequency monitoring  
-- External data verification (weather, AQI)  
-
-> **Important:** No user-initiated claims are allowed — all claims are system-triggered.
-
-Model used: Isolation Forest (Anomaly Detection)
+Risk Score =  
+(Zone Risk * 30%) +  
+(Weather Risk * 25%) +  
+(Activity Risk * 15%) +  
+(Claim History * 20%) +  
+(Platform Dependency * 10%)
 
 ---
 
-### 5.2 Risk Prediction Engine
+### Premium Formula
 
-AI predicts disruption probability using:
-
-- Weather forecasts  
-- Geographic patterns  
-- Historical disruption data  
-- Time-based patterns  
-
-Output: Risk Score → Used for pricing & trigger sensitivity  
+Final Premium = Base Premium × (1 + Risk Multiplier)
 
 ---
 
-### 5.3 Premium Optimization Engine
+### Example
 
-- Model: XGBoost  
-- Adjusts premium dynamically  
-- Ensures affordability + sustainability  
+| Risk Level | Premium |
+|-----------|--------|
+| Low | ₹30 |
+| Medium | ₹50 |
+| High | ₹80 |
 
 ---
 
-## 6. Tech Stack
+### AI Role
+
+- XGBoost model  
+- Dynamic pricing  
+- Continuous learning  
+
+---
+
+## 6. Parametric Triggers
+
+| Trigger | Condition | Payout |
+|--------|----------|--------|
+| Rain | >35mm | Full |
+| Heat | >42°C | 50% |
+| AQI | >400 | Full |
+| Bandh | Shutdown | Full |
+| Downtime | No orders | Full |
+
+---
+
+## 7. Fraud Detection System
+
+### Core Principle
+No manual claims — everything is system-triggered.
+
+---
+
+### Multi-Layer Detection
+
+1. Location Verification (GPS check)  
+2. Activity Tracking (user activity)  
+3. Platform Validation (order availability)  
+4. External Data (weather, AQI APIs)  
+5. Behavioral Analysis (pattern detection)  
+6. Claim Limits (weekly caps)  
+7. AI Detection (Isolation Forest)  
+
+---
+
+### Fraud Score
+
+| Score | Action |
+|------|-------|
+| 0–30 | Safe |
+| 30–70 | Monitor |
+| 70+ | Reject |
+
+---
+
+### Decision Logic
+
+If Trigger = TRUE  
+AND Location = Valid  
+AND Activity = Valid  
+AND Fraud Score < Threshold  
+→ Approve  
+Else → Reject  
+
+---
+
+## 8. AI / ML
+
+- XGBoost → Pricing  
+- Isolation Forest → Fraud detection  
+- Risk prediction  
+
+---
+
+## 9. Tech Stack
 
 Frontend:
-- React.js  
-- Tailwind CSS  
-- Progressive Web App (PWA)  
+- React  
+- Tailwind  
+- PWA  
 
 Backend:
 - FastAPI  
 - PostgreSQL  
 - Redis  
 
-AI/ML:
-- XGBoost  
-- Isolation Forest  
-
-Integrations:
-- Weather APIs  
-- AQI APIs  
-- Razorpay (test mode)  
+APIs:
+- Weather  
+- AQI  
+- Razorpay  
 
 ---
 
-## 7. Development Plan
+## 10. Business Model
 
-| Phase | Focus Area |
-|------|-----------|
-| Phase 1 | Problem understanding & design |
-| Phase 2 | Core system development |
-| Phase 3 | Scaling & optimization |
-
----
-
-## 8. Business Viability
-
-- Weekly subscription model  
-- Controlled payout mechanism  
-- AI-based pricing  
-- High scalability across cities  
-- Designed for long-term sustainability  
+- Weekly premium pool  
+- AI pricing  
+- Reserve fund  
+- Not all users claim  
 
 ---
 
-## 9. Funding Model
+## 11. Trust Factors
 
-Stablo operates on a pooled premium system:
-
-- All users contribute weekly premiums into a shared pool  
-- Only affected users receive payouts  
-- AI adjusts pricing based on risk levels  
-- A reserve fund is maintained for high-disruption periods  
-- Reinsurance strategies can be used for extreme scenarios  
-
-This ensures financial balance and long-term viability.
+- No paperwork  
+- Instant payouts  
+- Transparent system  
+- WhatsApp-based  
 
 ---
 
-## 10. User Trust & Adoption
+## 12. Edge Cases
 
-Stablo is designed for maximum accessibility and trust:
-
-- No paperwork or claim filing  
-- Instant payouts within minutes  
-- Transparent pricing and coverage  
-- Works via WhatsApp (no learning curve)  
-- Optimized for low-end devices  
-- Fully automated and reliable  
+- Multi-platform users → Estimated income  
+- New users → Baseline  
+- False triggers → Verified  
+- High-risk users → Adjusted pricing  
 
 ---
 
-## 11. Edge Case Handling
+## 13. Scope
 
-- Multi-platform users → Estimated income modeling  
-- New users → Assigned conservative baseline  
-- False triggers → Verified using multiple data sources  
-- High-risk users → Adjusted pricing or limited coverage  
-
----
-
-## 12. Scope Exclusions
-
-- Health insurance  
-- Accident coverage  
-- Vehicle damage  
-- Voluntary absence from work  
-
----
-
-## Tagline
-
-**“Your earnings, protected — no matter the weather.”**
+- No health insurance  
+- No accidents  
+- No vehicle damage  
 
 ---
 
 ## Conclusion
 
-**Stablo** is not just an insurance system — it is a financial safety layer for gig workers. By combining AI, automation, and parametric triggers, it ensures that delivery partners are never left without income during unforeseen disruptions.
+Stablo is an AI-powered financial safety system that ensures gig workers maintain income stability despite external disruptions.
 
 ---
 
