@@ -1,6 +1,6 @@
 # Stablo
 ### AI-Powered Parametric Income Protection for India's Q-Commerce Delivery Workers  
-**Guidewire DEVTrails 2026 — University Hackathon**  
+**Guidewire DEVTrails 2026   University Hackathon**  
 > *Persona: Zepto / Blinkit Q-Commerce Delivery Partner*
 
 > **Stablo ensures that delivery workers never lose income due to external disruptions by automatically detecting events and instantly compensating them.**
@@ -25,22 +25,22 @@ Instant UPI Payout
 
 ## 1. Problem Statement
 
-India's Q-commerce delivery partners — riders working for platforms like Zepto and Blinkit — operate in a highly volatile income environment. Their earnings depend entirely on daily availability and order flow.
+India's Q-commerce delivery partners riders working for platforms like Zepto and Blinkit   operate in a highly volatile income environment. Their earnings depend entirely on daily availability and order flow.
 
 However, external disruptions such as heavy rainfall, extreme temperatures, poor air quality, or local shutdowns can instantly halt operations, resulting in zero income for that period.
 
 Unlike salaried workers, they have no fixed income, no protection mechanism, and no fallback system. This creates financial instability for millions of gig workers.
 
-**Stablo** solves this using a parametric, AI-driven system that automatically detects disruptions and compensates workers instantly — without any manual claims.
+**Stablo** solves this using a parametric, AI-driven system that automatically detects disruptions and compensates workers instantly without any manual claims.
 
 ---
 
-## 2. User Persona — Ramesh Subramaniam
+## 2. User Persona - Ramesh Subramaniam
 
 | Attribute | Detail |
 |-----------|--------|
 | Age | 27 |
-| City | Chennai — Ambattur Zone |
+| City | Chennai   Ambattur Zone |
 | Platform | Zepto |
 | Daily Earnings | ₹780 avg |
 | Weekly Income | ₹4,200 |
@@ -169,7 +169,7 @@ Final Premium = Base Premium × (1 + Risk Multiplier)
 ## 7. Fraud Detection System
 
 ### Core Principle
-No manual claims — everything is system-triggered.
+No manual claims   everything is system-triggered.
 
 ---
 
@@ -274,4 +274,4 @@ Stablo is an AI-powered financial safety system that ensures gig workers maintai
 
 ---
 
-*Stablo — Built for the millions who keep cities running, rain or shine.*
+*Stablo   Built for the millions who keep cities running, rain or shine.*
