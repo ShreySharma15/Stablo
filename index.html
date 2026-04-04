@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f2744">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stabilo">
+<meta name="description" content="AI-powered parametric income protection for delivery workers">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Stabilo — Income Protection</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0f2744;
+  --navy2: #1a3a5c;
+  --gold: #f5a623;
+  --bg: #f5f2ec;
+  --white: #ffffff;
+  --border: #e8e3db;
+  --text: #1a1a2e;
+  --muted: #9a9590;
+  --green: #1e7e34;
+  --green-bg: #e6f4ea;
+  --amber: #856404;
+  --amber-bg: #fff8e1;
+  --red: #c62828;
+  --red-bg: #fdecea;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { height: 100%; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { max-width: 430px; margin: 0 auto; min-height: 100vh; position: relative; background: var(--bg); }
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  padding: calc(14px + var(--safe-top)) 18px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+}
+.topbar-logo { font-family: 'DM Serif Display', serif; font-size: 23px; letter-spacing: -0.5px; }
+.topbar-logo .dot { color: var(--gold); }
+.topbar-sub { font-size: 10px; opacity: 0.5; margin-top: 1px; letter-spacing: 0.5px; text-transform: uppercase; }
+.avatar-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gold); color: var(--navy);
+  font-weight: 700; font-size: 13px; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── BOTTOM NAV ── */
+.nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px;
+  background: var(--white); border-top: 1px solid var(--border);
+  display: flex; z-index: 200;
+  padding-bottom: var(--safe-bottom);
+}
+.nav-item {
+  flex: 1; padding: 10px 4px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; border: none; background: none;
+  font-size: 10px; color: var(--muted); font-family: 'DM Sans', sans-serif;
+  transition: color 0.15s; letter-spacing: 0.2px;
+}
+.nav-item.active { color: var(--navy); font-weight: 600; }
+.nav-item svg { width: 21px; height: 21px; }
+
+/* ── PAGE ── */
+.page { padding: 18px 16px 100px; animation: fadeUp 0.25s ease; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: 16px;
+  padding: 18px; margin-bottom: 12px; border: 1px solid var(--border);
+}
+.card-sm { padding: 14px 16px; }
+.hero-card {
+  background: linear-gradient(140deg, var(--navy) 0%, var(--navy2) 100%);
+  border-radius: 20px; padding: 22px; margin-bottom: 12px;
+  color: #fff; position: relative; overflow: hidden;
+}
+.hero-card::after {
+  content: ''; position: absolute; right: -24px; top: -24px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(245,166,35,0.13);
+}
+.hero-amount { font-family: 'DM Serif Display', serif; font-size: 38px; color: var(--gold); line-height: 1; }
+.hero-sub { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+.hero-label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.5; margin-bottom: 4px; }
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
+.stat-mini { background: var(--white); border-radius: 12px; padding: 14px; border: 1px solid var(--border); }
+.stat-mini-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+.stat-mini-value { font-weight: 700; font-size: 20px; color: var(--navy); letter-spacing: -0.5px; }
+
+/* ── TYPOGRAPHY ── */
+.section-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); margin-bottom: 2px; }
+.section-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.card-title { font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 12px; }
+
+/* ── STAT ROW ── */
+.stat-row { display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid #f5f1ea; }
+.stat-row:last-child { border-bottom:none; }
+.stat-l { font-size:13px; color:var(--muted); }
+.stat-v { font-size:14px; font-weight:600; color:var(--text); }
+
+/* ── INPUTS ── */
+.inp-group { margin-bottom:14px; }
+.inp-label { font-size:11px; color:#777; margin-bottom:5px; display:block; letter-spacing:0.4px; text-transform:uppercase; }
+.inp {
+  width:100%; padding:12px 14px; border:1.5px solid var(--border);
+  border-radius:11px; font-size:15px; font-family:'DM Sans',sans-serif;
+  background:#faf8f5; color:var(--text); outline:none;
+  transition:border-color 0.15s;
+}
+.inp:focus { border-color:var(--navy); background:#fff; }
+select.inp { cursor:pointer; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  width:100%; padding:14px; background:var(--navy); color:#fff;
+  border:none; border-radius:12px; font-size:15px; font-weight:600;
+  font-family:'DM Sans',sans-serif; cursor:pointer; transition:opacity 0.15s;
+  letter-spacing:0.2px;
+}
+.btn-primary:disabled { opacity:0.4; cursor:not-allowed; }
+.btn-outline {
+  width:100%; padding:13px; background:transparent; color:var(--navy);
+  border:1.5px solid var(--navy); border-radius:12px; font-size:15px;
+  font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer;
+  transition:background 0.15s;
+}
+.btn-outline:hover { background:#f0f4f9; }
+.btn-gold {
+  width:100%; padding:14px; background:var(--gold); color:var(--navy);
+  border:none; border-radius:12px; font-size:15px; font-weight:700;
+  font-family:'DM Sans',sans-serif; cursor:pointer;
+}
+.btn-danger { border-color:#e74c3c; color:#e74c3c; }
+
+/* ── BADGES ── */
+.badge {
+  display:inline-block; font-size:11px; padding:3px 9px;
+  border-radius:20px; font-weight:500; letter-spacing:0.2px;
+}
+.badge-green { background:var(--green-bg); color:var(--green); }
+.badge-amber { background:var(--amber-bg); color:var(--amber); }
+.badge-red { background:var(--red-bg); color:var(--red); }
+.badge-navy { background:#e8edf5; color:var(--navy); }
+
+/* ── TABS ── */
+.tab-row { display:flex; gap:8px; margin-bottom:14px; }
+.tab-btn {
+  flex:1; padding:9px 4px; border:1.5px solid; border-radius:10px;
+  font-family:'DM Sans',sans-serif; font-size:13px; cursor:pointer; transition:all 0.15s;
+}
+.tab-btn.active { border-color:var(--navy); color:var(--navy); font-weight:600; background:#f0f4f9; }
+.tab-btn:not(.active) { border-color:var(--border); color:var(--muted); background:var(--white); }
+
+/* ── PULSE ── */
+.pulse {
+  width:10px; height:10px; border-radius:50%; background:#2ecc71;
+  animation:pulse 2s infinite; flex-shrink:0;
+}
+@keyframes pulse {
+  0% { box-shadow:0 0 0 0 rgba(46,204,113,0.4); }
+  70% { box-shadow:0 0 0 8px rgba(46,204,113,0); }
+  100% { box-shadow:0 0 0 0 rgba(46,204,113,0); }
+}
+
+/* ── RISK BAR ── */
+.risk-bg { height:6px; background:#e8e3db; border-radius:3px; overflow:hidden; }
+.risk-fill { height:100%; border-radius:3px; transition:width 0.6s; }
+
+/* ── FRAUD METER ── */
+.fraud-meter { height:6px; border-radius:3px; position:relative; margin:6px 0; background:linear-gradient(to right,#2ecc71 0%,#f39c12 50%,#e74c3c 100%); }
+.fraud-needle { position:absolute; top:-4px; width:14px; height:14px; border-radius:50%; background:var(--navy); border:2px solid #fff; transform:translateX(-50%); }
+
+/* ── OTP ── */
+.otp-row { display:flex; gap:8px; justify-content:center; margin:20px 0; }
+.otp-inp {
+  width:48px; height:56px; border:2px solid var(--border); border-radius:11px;
+  text-align:center; font-size:22px; font-weight:700; font-family:'DM Sans',sans-serif;
+  background:#faf8f5; color:var(--navy); outline:none;
+}
+.otp-inp:focus { border-color:var(--navy); }
+
+/* ── PLAN CARD ── */
+.plan-card {
+  border:2px solid var(--border); border-radius:14px; padding:16px;
+  margin-bottom:10px; cursor:pointer; background:var(--white);
+  position:relative; transition:all 0.15s;
+}
+.plan-card.sel { border-color:var(--navy); background:#f0f4f9; }
+.plan-card.pop { border-color:var(--gold); }
+.pop-tag {
+  position:absolute; top:-10px; right:14px;
+  background:var(--gold); color:var(--navy); font-size:10px; font-weight:700;
+  padding:3px 10px; border-radius:20px; letter-spacing:0.5px; text-transform:uppercase;
+}
+.plan-name { font-weight:700; font-size:16px; color:var(--navy); }
+.plan-meta { font-size:12px; color:var(--muted); margin-top:3px; }
+.plan-price { font-weight:800; font-size:22px; color:var(--navy); letter-spacing:-0.5px; }
+.plan-price span { font-size:12px; font-weight:400; color:var(--muted); }
+
+/* ── LOGIN ── */
+.login-wrap { min-height:100vh; display:flex; flex-direction:column; background:var(--navy); }
+.login-top { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:50px 32px 32px; }
+.login-brand { font-family:'DM Serif Display',serif; font-size:48px; color:#fff; letter-spacing:-2px; }
+.login-brand .dot { color:var(--gold); }
+.login-tag { color:rgba(255,255,255,0.5); font-size:13px; margin-top:8px; text-align:center; }
+.login-bottom { background:var(--bg); border-radius:26px 26px 0 0; padding:30px 22px calc(32px + var(--safe-bottom)); }
+.check-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+
+/* ── ONBOARD ── */
+.onboard-top { background:var(--navy); padding:calc(20px + var(--safe-top)) 20px 22px; color:#fff; text-align:center; }
+.onboard-step { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:6px; }
+.onboard-title { font-family:'DM Serif Display',serif; font-size:22px; margin-bottom:4px; }
+.onboard-sub { font-size:13px; color:rgba(255,255,255,0.55); }
+.onboard-body { background:var(--bg); padding:22px 18px calc(100px + var(--safe-bottom)); min-height:calc(100vh - 155px); }
+.step-dots { display:flex; gap:6px; justify-content:center; margin-top:14px; }
+.step-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.25); transition:background 0.2s; }
+.step-dot.on { background:var(--gold); }
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:90px; left:50%; transform:translateX(-50%);
+  background:var(--navy); color:#fff; padding:12px 20px; border-radius:12px;
+  font-size:13px; z-index:999; white-space:nowrap; pointer-events:none;
+  animation:slideUp 0.25s ease;
+}
+@keyframes slideUp { from { opacity:0; transform:translateX(-50%) translateY(8px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+
+/* ── TRIGGER CARD ── */
+.trigger-card { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid #f5f1ea; }
+.trigger-card:last-child { border-bottom:none; }
+
+/* ── CLAIM ITEM ── */
+.claim-item { padding:12px 0; border-bottom:1px solid #f5f1ea; }
+.claim-item:last-child { border-bottom:none; }
+
+/* ── EMPTY ── */
+.empty { text-align:center; padding:48px 20px; color:#ccc; }
+.empty-icon { font-size:40px; margin-bottom:12px; }
+.empty-text { font-size:14px; }
+
+/* ── PROFILE AVATAR ── */
+.prof-avatar {
+  width:72px; height:72px; border-radius:50%; background:var(--navy);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--gold); font-weight:800; font-size:26px;
+  font-family:'DM Serif Display',serif; margin-bottom:12px;
+}
+
+/* ── OFFLINE BANNER ── */
+.offline-bar {
+  background:#e74c3c; color:#fff; font-size:12px; text-align:center;
+  padding:6px; display:none;
+}
+.offline-bar.show { display:block; }
+
+/* ── INSTALL PROMPT ── */
+.install-card {
+  background:linear-gradient(135deg,var(--gold) 0%,#e8920f 100%);
+  border-radius:14px; padding:14px 16px; margin-bottom:12px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.install-text { font-size:13px; font-weight:600; color:var(--navy); }
+.install-sub { font-size:11px; color:rgba(15,39,68,0.65); margin-top:2px; }
+.install-btn {
+  background:var(--navy); color:#fff; border:none; border-radius:8px;
+  font-size:12px; font-weight:600; padding:8px 14px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; white-space:nowrap;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script>
+// ── DATA ────────────────────────────────────────────────────────
+const PLANS = [
+  { id:"basic",    name:"Basic",    premium:29, daily:200, weekly:600  },
+  { id:"standard", name:"Standard", premium:49, daily:350, weekly:1750, popular:true },
+  { id:"premium",  name:"Premium",  premium:79, daily:500, weekly:3500 },
+];
+const ZONES     = ["Ambattur","Anna Nagar","T. Nagar","Adyar","Velachery","Tambaram","Porur","Chromepet","Sholinganallur","Perambur"];
+const PLATFORMS = ["Zepto","Blinkit","Swiggy Instamart","BigBasket Now","Dunzo"];
+const CITIES    = ["Chennai","Mumbai","Delhi","Bangalore","Hyderabad","Pune","Kolkata","Ahmedabad"];
+const TRIGGERS  = [
+  { id:"rain",  label:"Heavy Rainfall",      cond:">35mm rainfall",  icon:"🌧", payout:"Full" },
+  { id:"heat",  label:"Extreme Heat",        cond:">42°C temp",      icon:"🌡", payout:"50%" },
+  { id:"aqi",   label:"Poor Air Quality",    cond:"AQI >400",        icon:"😷", payout:"Full" },
+  { id:"bandh", label:"Local Bandh",         cond:"Confirmed shutdown",icon:"🚫",payout:"Full" },
+  { id:"down",  label:"Platform Downtime",   cond:"No orders >2hr",  icon:"📵", payout:"Full" },
+];
+
+// ── STORAGE ─────────────────────────────────────────────────────
+const DB = {
+  get users() { try { return JSON.parse(localStorage.getItem("stabilo_users")||"{}"); } catch(e){ return {}; } },
+  set users(v) { localStorage.setItem("stabilo_users", JSON.stringify(v)); },
+  get session() { return localStorage.getItem("stabilo_sess"); },
+  set session(v) { if(v) localStorage.setItem("stabilo_sess",v); else localStorage.removeItem("stabilo_sess"); },
+};
+
+// ── UTILS ────────────────────────────────────────────────────────
+function riskScore(d) {
+  const z = ["Velachery","Tambaram","Chromepet","Sholinganallur"].includes(d.zone) ? 72 : 38;
+  const w = ["Chennai","Mumbai","Kolkata"].includes(d.city) ? 66 : 32;
+  const p = d.platform === "Zepto" ? 60 : d.platform === "Blinkit" ? 55 : 45;
+  return Math.min(99, Math.round(z*0.30 + w*0.25 + 40*0.15 + 28*0.20 + p*0.10));
+}
+function adjPrem(plan, risk) {
+  const m = risk < 40 ? 0 : risk < 60 ? 0.1 : risk < 80 ? 0.22 : 0.38;
+  return Math.round(plan.premium * (1+m));
+}
+function fakeClaims(plan) {
+  const types = ["Heavy Rainfall","Platform Downtime","Extreme Heat","Poor Air Quality","Local Bandh"];
+  const stats  = ["approved","approved","approved","pending","rejected"];
+  const n = 2 + Math.floor(Math.random()*4);
+  return Array.from({length:n}, (_,i) => ({
+    id: i,
+    type: types[Math.floor(Math.random()*types.length)],
+    amount: plan.daily * (Math.random()>0.3?1:0.5),
+    status: stats[Math.floor(Math.random()*stats.length)],
+    date: new Date(Date.now()-Math.random()*28*86400000).toLocaleDateString("en-IN"),
+    fs: Math.floor(Math.random()*38),
+  }));
+}
+function initials(name) { return (name||"?").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(); }
+function fmt(n) { return Math.round(n).toLocaleString("en-IN"); }
+
+// ── STATE ────────────────────────────────────────────────────────
+let state = { screen:"splash", page:"home", user:null, phone:null, toast:null, toastTid:null, deferredInstall:null };
+let onboardData = { name:"",city:"",zone:"",platform:"",income:"",upi:"",plan:null };
+let onboardStep = 0;
+let loginPhone = "";
+let loginOtp = ["","","","","",""];
+let loginIsNew = false;
+let claimsFilter = "all";
+let policyTab = "details";
+
+// ── RENDER ───────────────────────────────────────────────────────
+function r(screen) {
+  state.screen = screen;
+  render();
+}
+function render() {
+  const root = document.getElementById("root");
+  switch(state.screen) {
+    case "splash":   root.innerHTML = splashHTML(); break;
+    case "login":    root.innerHTML = loginHTML(); attachLogin(); break;
+    case "onboard":  root.innerHTML = onboardHTML(); attachOnboard(); break;
+    case "app":      root.innerHTML = appHTML(); attachApp(); break;
+  }
+}
+
+function showToast(msg) {
+  if(state.toastTid) clearTimeout(state.toastTid);
+  // Remove old
+  document.querySelector(".toast")?.remove();
+  const t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t);
+  state.toastTid = setTimeout(()=>t.remove(), 2600);
+}
+
+// ── SPLASH ───────────────────────────────────────────────────────
+function splashHTML() {
+  return `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy);">
+    <div style="text-align:center;">
+      <div style="font-family:'DM Serif Display',serif;font-size:52px;color:#fff;letter-spacing:-2px;">Stab<span style="color:var(--gold)">i</span>lo</div>
+      <div style="color:rgba(255,255,255,0.4);font-size:13px;margin-top:8px;">Income Protection</div>
+    </div>
+  </div>`;
+}
+
+// ── LOGIN ────────────────────────────────────────────────────────
+function loginHTML() {
+  const otpStep = loginPhone.length === 10 && state._otpSent;
+  return `
+  <div id="offline-bar" class="offline-bar">You're offline — some features may be limited</div>
+  <div class="login-wrap">
+    <div class="login-top">
+      <div class="login-brand">Stab<span class="dot">i</span>lo</div>
+      <div class="login-tag">Your earnings, protected — no matter the weather.</div>
+      <div style="margin-top:32px;width:100%;max-width:280px;">
+        ${["Zero paperwork claims","Instant UPI payouts","AI-powered monitoring"].map(t=>`
+          <div class="check-row">
+            <span style="color:var(--gold);font-size:14px;">✦</span>
+            <span style="color:rgba(255,255,255,0.65);font-size:13px;">${t}</span>
+          </div>`).join("")}
+      </div>
+    </div>
+
+    <div class="login-bottom">
+      ${!state._otpSent ? `
+        <div class="section-title">Welcome</div>
+        <div class="section-sub">Enter your mobile number to continue</div>
+        <div class="inp-group">
+          <span class="inp-label">Mobile Number</span>
+          <div style="display:flex;gap:8px;">
+            <div class="inp" style="width:60px;text-align:center;flex-shrink:0;">+91</div>
+            <input id="phoneInp" class="inp" type="tel" maxlength="10" placeholder="98765 43210"
+              value="${loginPhone}" style="flex:1;" />
+          </div>
+        </div>
+        <button class="btn-primary" id="sendOtpBtn" ${loginPhone.length!==10?"disabled":""}>Send OTP</button>
+        <div style="text-align:center;margin-top:12px;font-size:11px;color:#bbb;">By continuing, you agree to our Terms & Privacy</div>
+      ` : `
+        <div class="section-title">${loginIsNew?"Create Account":"Welcome Back"}</div>
+        <div class="section-sub">OTP sent to +91 ${loginPhone} <span style="color:var(--navy);cursor:pointer;" id="changeNum">Change</span></div>
+        <div class="otp-row">
+          ${loginOtp.map((_,i)=>`<input class="otp-inp" id="otp${i}" maxlength="1" type="tel" value="${loginOtp[i]}" inputmode="numeric" />`).join("")}
+        </div>
+        <div style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:14px;">Demo: enter any 6 digits</div>
+        <button class="btn-primary" id="verifyBtn" ${loginOtp.join("").length!==6?"disabled":""}>
+          ${loginIsNew?"Create Account →":"Login →"}
+        </button>
+        <button class="btn-outline" id="changeBtn" style="margin-top:10px;">← Change Number</button>
+      `}
+    </div>
+  </div>`;
+}
+
+function attachLogin() {
+  if(!state._otpSent) {
+    const inp = document.getElementById("phoneInp");
+    inp?.addEventListener("input", e => {
+      loginPhone = e.target.value.replace(/\D/g,"").slice(0,10);
+      e.target.value = loginPhone;
+      document.getElementById("sendOtpBtn").disabled = loginPhone.length !== 10;
+    });
+    inp?.addEventListener("keydown", e => { if(e.key==="Enter" && loginPhone.length===10) sendOtp(); });
+    document.getElementById("sendOtpBtn")?.addEventListener("click", sendOtp);
+  } else {
+    // OTP inputs
+    for(let i=0;i<6;i++) {
+      const el = document.getElementById(`otp${i}`);
+      el?.addEventListener("input", e => {
+        const val = e.target.value.replace(/\D/g,"").slice(0,1);
+        loginOtp[i] = val; e.target.value = val;
+        if(val && i<5) document.getElementById(`otp${i+1}`)?.focus();
+        document.getElementById("verifyBtn").disabled = loginOtp.join("").length !== 6;
+      });
+      el?.addEventListener("keydown", e => {
+        if(e.key==="Backspace" && !loginOtp[i] && i>0) document.getElementById(`otp${i-1}`)?.focus();
+      });
+    }
+    document.getElementById("verifyBtn")?.addEventListener("click", verifyOtp);
+    document.getElementById("changeBtn")?.addEventListener("click", resetLogin);
+    document.getElementById("changeNum")?.addEventListener("click", resetLogin);
+    // Focus first
+    setTimeout(()=>document.getElementById("otp0")?.focus(), 100);
+  }
+  // Offline banner
+  if(!navigator.onLine) document.getElementById("offline-bar")?.classList.add("show");
+}
+
+function sendOtp() {
+  if(loginPhone.length !== 10) return;
+  loginIsNew = !DB.users[loginPhone];
+  loginOtp = ["","","","","",""];
+  state._otpSent = true;
+  render();
+}
+function resetLogin() {
+  state._otpSent = false; loginOtp = ["","","","","",""];
+  render();
+}
+function verifyOtp() {
+  if(loginOtp.join("").length !== 6) return;
+  const users = DB.users;
+  DB.session = loginPhone;
+  if(!users[loginPhone]) {
+    state.phone = loginPhone;
+    onboardData = {name:"",city:"",zone:"",platform:"",income:"",upi:"",plan:null};
+    onboardStep = 0;
+    r("onboard");
+  } else {
+    state.user = users[loginPhone];
+    state.phone = loginPhone;
+    r("app");
+  }
+}
+
+// ── ONBOARDING ───────────────────────────────────────────────────
+const OSTEPS = [
+  { title:"About You", sub:"Personalise your coverage by zone" },
+  { title:"Income & UPI", sub:"Determines your payout amount" },
+  { title:"Choose Plan", sub:"AI-adjusted pricing for your zone" },
+  { title:"Review & Activate", sub:"Confirm and start coverage" },
+];
+
+function onboardHTML() {
+  const s = onboardStep;
+  const risk = onboardData.city&&onboardData.zone&&onboardData.platform ? riskScore(onboardData) : null;
+
+  let body = "";
+  if(s===0) {
+    body = `
+      <div class="inp-group"><span class="inp-label">Full Name</span>
+        <input class="inp" id="ob_name" placeholder="e.g. Ravi Kumar" value="${onboardData.name}" /></div>
+      <div class="inp-group"><span class="inp-label">City</span>
+        <select class="inp" id="ob_city"><option value="">Select city</option>
+          ${CITIES.map(c=>`<option ${onboardData.city===c?"selected":""}>${c}</option>`).join("")}
+        </select></div>
+      <div class="inp-group"><span class="inp-label">Delivery Zone</span>
+        <select class="inp" id="ob_zone"><option value="">Select zone</option>
+          ${ZONES.map(z=>`<option ${onboardData.zone===z?"selected":""}>${z}</option>`).join("")}
+        </select></div>
+      <div class="inp-group"><span class="inp-label">Platform</span>
+        <select class="inp" id="ob_platform"><option value="">Select platform</option>
+          ${PLATFORMS.map(p=>`<option ${onboardData.platform===p?"selected":""}>${p}</option>`).join("")}
+        </select></div>`;
+  } else if(s===1) {
+    const weekly = onboardData.income ? fmt(onboardData.income*6) : null;
+    const monthly = onboardData.income ? fmt(onboardData.income*26) : null;
+    body = `
+      <div class="inp-group"><span class="inp-label">Average Daily Earnings (₹)</span>
+        <input class="inp" id="ob_income" type="number" placeholder="e.g. 780" value="${onboardData.income}" /></div>
+      <div class="inp-group"><span class="inp-label">UPI ID</span>
+        <input class="inp" id="ob_upi" placeholder="e.g. ravi@gpay" value="${onboardData.upi}" /></div>
+      ${weekly ? `<div class="card" style="background:#f0f4f9;border:none;">
+        <div class="stat-row"><span class="stat-l">Weekly Estimate</span><span class="stat-v">₹${weekly}</span></div>
+        <div class="stat-row" style="border:none;"><span class="stat-l">Monthly Estimate</span><span class="stat-v">₹${monthly}</span></div>
+      </div>` : ""}`;
+  } else if(s===2) {
+    const rBar = risk ? `<div class="card card-sm" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:13px;color:#666;">AI Risk Score</span>
+        <span class="badge ${risk<40?"badge-green":risk<70?"badge-amber":"badge-red"}">${risk<40?"Low":risk<70?"Medium":"High"} Risk — ${risk}/100</span>
+      </div>
+      <div class="risk-bg"><div class="risk-fill" style="width:${risk}%;background:${risk<40?"#2ecc71":risk<70?"#f39c12":"#e74c3c"};"></div></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;">Based on zone flood history, weather patterns &amp; platform data</div>
+    </div>` : "";
+    body = rBar + PLANS.map(plan => {
+      const ap = risk ? adjPrem(plan,risk) : plan.premium;
+      const sel = onboardData.plan?.id === plan.id;
+      return `<div class="plan-card ${sel?"sel":""} ${plan.popular?"pop":""}" data-plan="${plan.id}" data-ap="${ap}">
+        ${plan.popular?`<div class="pop-tag">Best Value</div>`:""}
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div class="plan-name">${plan.name}</div>
+            <div class="plan-meta">₹${plan.daily}/day · Max ₹${fmt(plan.weekly)}/week</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="plan-price">₹${ap}<span>/wk</span></div>
+            ${ap!==plan.premium?`<div style="font-size:11px;color:#e74c3c;text-decoration:line-through;">₹${plan.premium}</div>`:""}
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  } else {
+    const p = onboardData.plan;
+    body = `<div class="card">
+      ${[["Name",onboardData.name],["Platform",onboardData.platform],["Zone",`${onboardData.zone}, ${onboardData.city}`],
+         ["Plan",p?.name],["Weekly Premium",`₹${p?.adjPremium}`],["Daily Payout",`₹${p?.daily}`],
+         ["Max Weekly",`₹${fmt(p?.weekly)}`],["UPI",onboardData.upi]]
+        .map(([k,v])=>`<div class="stat-row"><span class="stat-l">${k}</span><span class="stat-v">${v}</span></div>`).join("")}
+    </div>`;
+  }
+
+  return `
+  <div style="max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);">
+    <div class="onboard-top">
+      <div class="onboard-step">Step ${s+1} of ${OSTEPS.length}</div>
+      <div class="onboard-title">${OSTEPS[s].title}</div>
+      <div class="onboard-sub">${OSTEPS[s].sub}</div>
+      <div class="step-dots">${OSTEPS.map((_,i)=>`<div class="step-dot ${i===s?"on":""}"></div>`).join("")}</div>
+    </div>
+    <div class="onboard-body">
+      ${body}
+      <button class="btn-gold" id="ob_next" style="margin-top:4px;">
+        ${s<OSTEPS.length-1 ? "Continue →" : `Activate — Pay ₹${onboardData.plan?.adjPremium}/week`}
+      </button>
+      ${s>0?`<button class="btn-outline" id="ob_back" style="margin-top:10px;">← Back</button>`:""}
+    </div>
+  </div>`;
+}
+
+function attachOnboard() {
+  document.getElementById("ob_next")?.addEventListener("click", obNext);
+  document.getElementById("ob_back")?.addEventListener("click", ()=>{ onboardStep--; render(); });
+
+  if(onboardStep===2) {
+    document.querySelectorAll(".plan-card").forEach(el => {
+      el.addEventListener("click", () => {
+        const pid = el.dataset.plan;
+        const ap  = parseInt(el.dataset.ap);
+        const plan = PLANS.find(p=>p.id===pid);
+        onboardData.plan = { ...plan, adjPremium:ap };
+        render();
+      });
+    });
+  }
+}
+
+function obNext() {
+  const s = onboardStep;
+  if(s===0) {
+    onboardData.name     = document.getElementById("ob_name")?.value.trim();
+    onboardData.city     = document.getElementById("ob_city")?.value;
+    onboardData.zone     = document.getElementById("ob_zone")?.value;
+    onboardData.platform = document.getElementById("ob_platform")?.value;
+    if(!onboardData.name||!onboardData.city||!onboardData.zone||!onboardData.platform)
+      return showToast("Please fill all fields");
+  } else if(s===1) {
+    onboardData.income = document.getElementById("ob_income")?.value;
+    onboardData.upi    = document.getElementById("ob_upi")?.value.trim();
+    if(!onboardData.income||!onboardData.upi) return showToast("Please fill all fields");
+  } else if(s===2) {
+    if(!onboardData.plan) return showToast("Please select a plan");
+  }
+
+  if(s < OSTEPS.length-1) { onboardStep++; render(); return; }
+
+  // Activate
+  const risk = riskScore(onboardData);
+  const userData = {
+    ...onboardData, phone: state.phone, riskScore: risk,
+    claims: fakeClaims(onboardData.plan),
+    policyActive: true,
+    activeSince: new Date().toLocaleDateString("en-IN"),
+    expiresOn: new Date(Date.now()+7*86400000).toLocaleDateString("en-IN"),
+  };
+  const users = DB.users; users[state.phone] = userData; DB.users = users;
+  state.user = userData;
+  r("app");
+}
+
+// ── APP ──────────────────────────────────────────────────────────
+function appHTML() {
+  const u = state.user;
+  const ini = initials(u.name);
+  return `
+  <div id="offline-bar" class="offline-bar">You're offline — cached data shown</div>
+  <div class="topbar">
+    <div>
+      <div class="topbar-logo">Stab<span class="dot">i</span>lo</div>
+      <div class="topbar-sub">Income Protection</div>
+    </div>
+    <button class="avatar-btn" id="avatarBtn">${ini}</button>
+  </div>
+
+  <div id="page-content"></div>
+
+  <nav class="nav">
+    ${[
+      {id:"home",  label:"Home",   icon:navIcon("home")  },
+      {id:"policy",label:"Policy", icon:navIcon("policy")},
+      {id:"claims",label:"Claims", icon:navIcon("claims")},
+      {id:"profile",label:"Profile",icon:navIcon("profile")},
+    ].map(n=>`<button class="nav-item ${state.page===n.id?"active":""}" data-page="${n.id}">
+      ${n.icon}${n.label}
+    </button>`).join("")}
+  </nav>`;
+}
+
+function navIcon(type) {
+  const icons = {
+    home:    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+    policy:  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    claims:  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+    profile: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>`,
+  };
+  return icons[type];
+}
+
+function attachApp() {
+  document.getElementById("avatarBtn")?.addEventListener("click", ()=>{ state.page="profile"; refreshPage(); });
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.addEventListener("click", () => { state.page = btn.dataset.page; refreshPage(); });
+  });
+  if(!navigator.onLine) document.getElementById("offline-bar")?.classList.add("show");
+  // Install prompt
+  if(state.deferredInstall) showInstallPrompt();
+  refreshPage();
+}
+
+function refreshPage() {
+  // Update nav active
+  document.querySelectorAll(".nav-item").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === state.page);
+  });
+  const pc = document.getElementById("page-content");
+  if(!pc) return;
+  switch(state.page) {
+    case "home":    pc.innerHTML = dashHTML(); break;
+    case "policy":  pc.innerHTML = policyHTML(); attachPolicyTabs(); break;
+    case "claims":  pc.innerHTML = claimsHTML(); attachClaimsTabs(); break;
+    case "profile": pc.innerHTML = profileHTML(); attachProfile(); break;
+  }
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────
+function dashHTML() {
+  const u = state.user;
+  const plan = PLANS.find(p=>p.id===u.plan?.id)||PLANS[1];
+  const approved = u.claims.filter(c=>c.status==="approved");
+  const totalR = Math.round(approved.reduce((s,c)=>s+c.amount,0));
+
+  return `<div class="page">
+    ${state.deferredInstall ? installBannerHTML() : ""}
+
+    <div class="hero-card">
+      <div class="hero-label">Active Coverage</div>
+      <div class="hero-amount">₹${fmt(plan.daily)}<span style="font-size:16px;color:rgba(255,255,255,0.5);font-family:'DM Sans',sans-serif;font-weight:400;">/day</span></div>
+      <div class="hero-sub">${u.plan?.name} Plan · Expires ${u.expiresOn}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:14px;">
+        <div class="pulse"></div>
+        <span style="font-size:13px;color:rgba(255,255,255,0.75);">AI Monitoring Active</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      ${[["Weekly Premium",`₹${u.plan?.adjPremium||u.plan?.premium}`],["Max Weekly Payout",`₹${fmt(plan.weekly)}`],["Claims Approved",approved.length],["Total Received",`₹${fmt(totalR)}`]]
+        .map(([l,v])=>`<div class="stat-mini"><div class="stat-mini-label">${l}</div><div class="stat-mini-value">${v}</div></div>`).join("")}
+    </div>
+
+    <div class="card">
+      <div class="card-title">Live Trigger Status</div>
+      ${TRIGGERS.map((t,i)=>{
+        const alert = i===0;
+        return `<div class="trigger-card">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">${t.icon}</span>
+            <div>
+              <div style="font-size:13px;font-weight:500;">${t.label}</div>
+              <div style="font-size:11px;color:var(--muted);">${t.cond}</div>
+            </div>
+          </div>
+          <span class="badge ${alert?"badge-red":"badge-green"}">${alert?"⚠ Alert":"Clear"}</span>
+        </div>`;
+      }).join("")}
+    </div>
+
+    <div class="card">
+      <div class="card-title">Recent Activity</div>
+      ${u.claims.slice(0,3).map((c,i)=>`
+        <div class="claim-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:13px;font-weight:500;">${c.type}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:1px;">${c.date}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:700;font-size:15px;color:${c.status==="approved"?"var(--green)":c.status==="pending"?"var(--amber)":"var(--red)"};">
+                ${c.status==="approved"?`+₹${fmt(c.amount)}`:c.status==="pending"?"Pending":"Rejected"}
+              </div>
+              <span class="badge badge-${c.status==="approved"?"green":c.status==="pending"?"amber":"red"}">${c.status}</span>
+            </div>
+          </div>
+        </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function installBannerHTML() {
+  return `<div class="install-card" id="installCard">
+    <div><div class="install-text">Add Stabilo to Home Screen</div>
+    <div class="install-sub">Get instant notifications & offline access</div></div>
+    <button class="install-btn" id="installBtn">Install</button>
+  </div>`;
+}
+function showInstallPrompt() {
+  const btn = document.getElementById("installBtn");
+  btn?.addEventListener("click", async () => {
+    if(!state.deferredInstall) return;
+    state.deferredInstall.prompt();
+    const { outcome } = await state.deferredInstall.userChoice;
+    state.deferredInstall = null;
+    document.getElementById("installCard")?.remove();
+  });
+}
+
+// ── POLICY ───────────────────────────────────────────────────────
+function policyHTML() {
+  const u = state.user;
+  const plan = u.plan;
+
+  let tabContent = "";
+  if(policyTab==="details") {
+    tabContent = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+          <div>
+            <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);">${plan.name} Plan</div>
+            <div style="font-size:12px;color:var(--muted);">Active since ${u.activeSince}</div>
+          </div>
+          <div class="pulse"></div>
+        </div>
+        ${[["Weekly Premium",`₹${plan.adjPremium}`],["Daily Payout",`₹${plan.daily}`],["Max Weekly",`₹${fmt(plan.weekly)}`],["Expires",u.expiresOn],["UPI",u.upi]]
+          .map(([k,v])=>`<div class="stat-row"><span class="stat-l">${k}</span><span class="stat-v">${v}</span></div>`).join("")}
+      </div>
+
+      <div class="card">
+        <div class="card-title">Zone Risk Profile</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:13px;color:#666;">Risk Score</span>
+          <span class="badge badge-${u.riskScore<40?"green":u.riskScore<70?"amber":"red"}">${u.riskScore}/100</span>
+        </div>
+        <div class="risk-bg"><div class="risk-fill" style="width:${u.riskScore}%;background:${u.riskScore<40?"#2ecc71":u.riskScore<70?"#f39c12":"#e74c3c"};"></div></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">XGBoost model: zone flood risk (30%) + weather (25%) + activity (15%) + claim history (20%) + platform (10%)</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Not Covered</div>
+        ${["Health insurance / medical","Vehicle accidents or damage","Personal loan repayments"].map(e=>`
+          <div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f5f1ea;">
+            <span style="color:var(--red);font-size:12px;margin-top:1px;">✕</span>
+            <span style="font-size:13px;color:#666;">${e}</span>
+          </div>`).join("")}
+      </div>`;
+  } else if(policyTab==="triggers") {
+    tabContent = `
+      <div class="card card-sm" style="background:#f0f4f9;border:none;margin-bottom:12px;">
+        <div style="font-size:13px;color:var(--navy);line-height:1.6;">All triggers monitored via live weather, AQI &amp; platform APIs. Zero manual claims — fully automatic.</div>
+      </div>
+      ${TRIGGERS.map(t=>`
+        <div class="card card-sm" style="margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:26px;">${t.icon}</span>
+              <div>
+                <div style="font-weight:600;font-size:14px;">${t.label}</div>
+                <div style="font-size:12px;color:var(--muted);">${t.cond}</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-${t.payout==="Full"?"green":"amber"}">${t.payout} payout</span>
+              <div style="font-size:12px;font-weight:600;color:var(--navy);margin-top:4px;">₹${t.payout==="Full"?plan.daily:Math.round(plan.daily*0.5)}</div>
+            </div>
+          </div>
+        </div>`).join("")}`;
+  } else {
+    tabContent = PLANS.map(p=>{
+      const isCur = p.id===plan.id;
+      const ap = adjPrem(p, u.riskScore);
+      return `<div class="plan-card ${isCur?"sel":""} ${p.popular?"pop":""}" style="margin-bottom:10px;">
+        ${p.popular?`<div class="pop-tag">Best Value</div>`:""}
+        <div style="display:flex;justify-content:space-between;">
+          <div>
+            <div class="plan-name">${p.name}</div>
+            <div class="plan-meta">₹${p.daily}/day · Max ₹${fmt(p.weekly)}/week</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="plan-price">₹${ap}<span>/wk</span></div>
+            ${isCur?`<span class="badge badge-navy" style="margin-top:4px;">Current</span>`:""}
+          </div>
+        </div>
+        ${!isCur?`<button class="btn-primary" style="margin-top:10px;padding:10px;" onclick="showToast('Switching to ${p.name} — effective next billing cycle ✓')">Switch to ${p.name}</button>`:""}
+      </div>`;
+    }).join("");
+  }
+
+  return `<div class="page">
+    <div style="margin-bottom:14px;"><div class="section-title">My Policy</div><div class="section-sub">${u.platform} · ${u.zone}, ${u.city}</div></div>
+    <div class="tab-row">
+      <button class="tab-btn ${policyTab==="details"?"active":""}" data-tab="details">Details</button>
+      <button class="tab-btn ${policyTab==="triggers"?"active":""}" data-tab="triggers">Triggers</button>
+      <button class="tab-btn ${policyTab==="upgrade"?"active":""}" data-tab="upgrade">Upgrade</button>
+    </div>
+    ${tabContent}
+  </div>`;
+}
+function attachPolicyTabs() {
+  document.querySelectorAll(".tab-btn[data-tab]").forEach(btn=>{
+    btn.addEventListener("click",()=>{ policyTab=btn.dataset.tab; refreshPage(); });
+  });
+}
+
+// ── CLAIMS ────────────────────────────────────────────────────────
+function claimsHTML() {
+  const u = state.user;
+  const approved = u.claims.filter(c=>c.status==="approved");
+  const total = Math.round(approved.reduce((s,c)=>s+c.amount,0));
+  const filtered = claimsFilter==="all" ? u.claims : u.claims.filter(c=>c.status===claimsFilter);
+
+  return `<div class="page">
+    <div style="margin-bottom:14px;"><div class="section-title">Claims</div><div class="section-sub">Zero-touch automatic processing</div></div>
+
+    <div class="grid-3">
+      ${[["Total",u.claims.length,"var(--navy)"],["Approved",approved.length,"var(--green)"],["Pending",u.claims.filter(c=>c.status==="pending").length,"var(--amber)"]]
+        .map(([l,v,c])=>`<div class="stat-mini" style="text-align:center;"><div class="stat-mini-value" style="color:${c};">${v}</div><div class="stat-mini-label">${l}</div></div>`).join("")}
+    </div>
+
+    <div class="card card-sm" style="background:#f0f4f9;border:none;margin-bottom:12px;">
+      <div style="font-size:11px;color:#888;margin-bottom:2px;">Total Amount Received</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--navy);">₹${fmt(total)}</div>
+    </div>
+
+    <div class="tab-row">
+      ${["all","approved","pending","rejected"].map(f=>`
+        <button class="tab-btn ${claimsFilter===f?"active":""}" data-filter="${f}" style="font-size:11px;padding:8px 4px;">
+          ${f.charAt(0).toUpperCase()+f.slice(1)}
+        </button>`).join("")}
+    </div>
+
+    ${filtered.length===0 ? `<div class="empty"><div class="empty-icon">📋</div><div class="empty-text">No ${claimsFilter} claims</div></div>` :
+    `<div class="card">
+      ${filtered.map((c,i)=>`
+        <div class="claim-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:14px;">${c.type}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${c.date}</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+                <span class="badge badge-${c.status==="approved"?"green":c.status==="pending"?"amber":"red"}">${c.status}</span>
+                <span style="font-size:11px;color:#ccc;">Fraud score: ${c.fs}/100</span>
+              </div>
+            </div>
+            <div style="text-align:right;margin-left:12px;">
+              <div style="font-weight:700;font-size:16px;color:${c.status==="approved"?"var(--green)":c.status==="pending"?"var(--amber)":"#ccc"};">
+                ${c.status==="approved"?`+₹${fmt(c.amount)}`:`₹${fmt(c.amount)}`}
+              </div>
+              ${c.status==="approved"?`<div style="font-size:10px;color:#2ecc71;margin-top:2px;">UPI Sent ✓</div>`:""}
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Isolation Forest — Fraud Detection</div>
+            <div class="fraud-meter"><div class="fraud-needle" style="left:${c.fs}%;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:#ccc;margin-top:3px;">
+              <span>Safe (0–30)</span><span>Monitor (30–70)</span><span>Reject (70+)</span>
+            </div>
+          </div>
+        </div>`).join("")}
+    </div>`}
+  </div>`;
+}
+function attachClaimsTabs() {
+  document.querySelectorAll(".tab-btn[data-filter]").forEach(btn=>{
+    btn.addEventListener("click",()=>{ claimsFilter=btn.dataset.filter; refreshPage(); });
+  });
+}
+
+// ── PROFILE ───────────────────────────────────────────────────────
+function profileHTML() {
+  const u = state.user;
+  const ini = initials(u.name);
+  return `<div class="page">
+    <div style="display:flex;flex-direction:column;align-items:center;padding:20px 0 16px;">
+      <div class="prof-avatar">${ini}</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);">${u.name}</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:2px;">${u.phone} · ${u.platform}</div>
+      <span class="badge badge-green" style="margin-top:8px;">Policy Active</span>
+    </div>
+
+    <div class="card">
+      ${[["Phone",u.phone],["City",u.city],["Zone",u.zone],["Platform",u.platform],["UPI",u.upi],["Daily Income",`₹${u.income}`]]
+        .map(([k,v])=>`<div class="stat-row"><span class="stat-l">${k}</span><span class="stat-v">${v}</span></div>`).join("")}
+    </div>
+
+    <div class="card">
+      <div class="card-title">How Stabilo Works</div>
+      ${[["1","Buy weekly plan — AI prices it for your zone"],["2","We monitor weather, AQI &amp; platforms 24/7"],["3","Trigger fires → Isolation Forest fraud check runs"],["4","Payout hits your UPI in minutes, zero forms"]]
+        .map(([n,t])=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:${n!=="4"?"1px solid #f5f1ea":"none"};">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">${n}</div>
+          <span style="font-size:13px;color:#555;line-height:1.5;padding-top:3px;">${t}</span>
+        </div>`).join("")}
+    </div>
+
+    <div class="card card-sm" style="background:#f0f4f9;border:none;margin-bottom:12px;">
+      <div style="font-size:13px;color:var(--navy);font-weight:600;margin-bottom:2px;">Scope of Coverage</div>
+      <div style="font-size:12px;color:#666;line-height:1.6;">Income loss from weather, AQI, platform downtime &amp; local disruptions. Does not cover health, vehicle damage, or personal loans.</div>
+    </div>
+
+    ${state.deferredInstall ? `<button class="btn-primary" id="installBtn2" style="margin-bottom:10px;">📲 Install App to Home Screen</button>` : ""}
+
+    <button class="btn-outline btn-danger" id="logoutBtn">Sign Out</button>
+  </div>`;
+}
+function attachProfile() {
+  document.getElementById("logoutBtn")?.addEventListener("click", () => {
+    DB.session = null; state.user = null; state.phone = null;
+    loginPhone=""; loginOtp=["","","","","",""]; state._otpSent=false;
+    r("login");
+  });
+  document.getElementById("installBtn2")?.addEventListener("click", async () => {
+    if(!state.deferredInstall) return;
+    state.deferredInstall.prompt();
+    const { outcome } = await state.deferredInstall.userChoice;
+    state.deferredInstall = null;
+    refreshPage();
+  });
+}
+
+// ── BOOT ─────────────────────────────────────────────────────────
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  state.deferredInstall = e;
+});
+
+window.addEventListener("online",  () => document.querySelector(".offline-bar")?.classList.remove("show"));
+window.addEventListener("offline", () => document.querySelector(".offline-bar")?.classList.add("show"));
+
+window.showToast = showToast; // expose for inline onclick
+
+// Register SW
+if("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(()=>{});
+}
+
+// Boot
+render(); // show splash
+
+setTimeout(() => {
+  const sess = DB.session;
+  if(sess) {
+    const users = DB.users;
+    if(users[sess]) { state.user = users[sess]; state.phone = sess; r("app"); }
+    else { state.phone = sess; onboardStep=0; r("onboard"); }
+  } else {
+    loginPhone=""; state._otpSent=false;
+    r("login");
+  }
+}, 900);
+</script>
+</body>
+</html>
