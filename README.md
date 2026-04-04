@@ -4,7 +4,9 @@
 > *Persona: Zepto / Blinkit Q-Commerce Delivery Partner*
 
 > **Stablo ensures that delivery workers never lose income due to external disruptions by automatically detecting events and instantly compensating them.**
-
+![Registration Page](image.png)
+#
+https://drive.google.com/file/d/1WRNbHd2y8qZ2EJuiZRFKQSMUxL4k2KwK/view?usp=sharing 
 ---
 
 ## System Flow
