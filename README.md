@@ -1,4 +1,20 @@
+![Stablo original project banner](docs/assets/banner.svg)
+
 # Stablo
+
+A static PWA concept prototype exploring income-protection interfaces for India’s delivery workers.
+
+![HTML](docs/assets/badges/html5.svg) ![JavaScript](docs/assets/badges/javascript.svg) ![CSS](docs/assets/badges/css3.svg)
+
+![Genuine unchanged Stablo prototype interface](docs/assets/prototype-home.png)
+
+*Illustrative prototype UI, captured locally. Displayed plans/figures do not represent insurance coverage or payouts.*
+
+![Stablo source-based architecture](docs/assets/architecture.svg)
+
+*Diagram reflects the current source, not proposed production infrastructure.*
+
+## Prototype scope and setup
 
 A static PWA prototype exploring parametric income-protection interfaces for
 India's q-commerce delivery workers.
@@ -44,3 +60,8 @@ The original proposed system flow, hypothetical persona, pricing/risk formulae
 and intended architecture are retained in [docs/CONCEPT.md](docs/CONCEPT.md).
 The [existing project video link](https://drive.google.com/file/d/1WRNbHd2y8qZ2EJuiZRFKQSMUxL4k2KwK/view?usp=sharing)
 is preserved; its content was not verified in this cleanup.
+
+
+## Attribution and verification
+
+Application source, dependencies, existing assets and licensing are preserved. No new build, model training, dependency installation or provider/database test is claimed by this documentation refresh. [Technology icon notices](docs/assets/badges/THIRD_PARTY_NOTICES.md). No project software licence was added.
